@@ -3,6 +3,7 @@
 
 @import "{{ site.theme }}";
 
-header .button {
+header .btn,
+header .btn-github {
   display: none;
 }
