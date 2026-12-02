@@ -17,8 +17,8 @@ const TOKEN_SIZE = 110;           // px
 
 // ---- game logic states ----
 const CLICKS_NEEDED = 5;          // the 5th click pops out the token
-const SHAKE_TIME = 5000;          // ms the chest shakes and glows before the token pops (change this one number)
-const REDIRECT_DELAY = 1000;      // ms to admire the token before leaving
+const SHAKE_TIME = 4000;          // ms the chest shakes and glows before the token pops (change this one number)
+const REDIRECT_DELAY = 2000;      // ms to admire the token before leaving
 let clicks = 0;
 let finished = false;             // 5th click happened, so ignore more clicks
 let tokenOut = false;             // the token has popped out, so we can leave once it lands
