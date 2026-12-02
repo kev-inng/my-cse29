@@ -13,7 +13,7 @@ const ITEM_PICS = [
 const TOKEN_PIC = "pictures/Fortnite_Pirate_Shop_Token.png";
 const NEXT_PAGE = "a";            // a.md
 const ITEM_SIZE = 80;             // px
-const TOKEN_SIZE = 90;           // px
+const TOKEN_SIZE = 110;           // px
 
 // ---- game logic states ----
 const CLICKS_NEEDED = 5;          // the 5th click pops out the token
