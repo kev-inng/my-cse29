@@ -6,3 +6,39 @@
 #downloads {
   display: none;
 }
+
+/* ---- chest game (scripts/chest.js) ---- */
+
+#chest {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 100%;       /* squash from the bottom */
+  -webkit-tap-highlight-color: transparent;
+}
+
+#chest img {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  user-select: none;
+  transition: filter 0.2s;
+}
+
+#chest:hover img,
+#chest:focus-visible img {
+  filter: drop-shadow(0 0 1.5rem #ffcf21);
+}
+
+/* things that pop out of the chest */
+.loot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  pointer-events: none;             /* never block clicks on the chest */
+  user-select: none;
+  will-change: transform;
+}
