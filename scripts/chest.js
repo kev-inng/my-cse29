@@ -13,11 +13,12 @@ const ITEM_PICS = [
 const TOKEN_PIC = "pictures/Fortnite_Pirate_Shop_Token.png";
 const NEXT_PAGE = "a";            // a.md
 const ITEM_SIZE = 80;             // px
-const TOKEN_SIZE = 90;           // px
+const TOKEN_SIZE = 110;           // px
 
 // ---- game logic states ----
 const CLICKS_NEEDED = 5;          // the 5th click pops out the token
-const REDIRECT_DELAY = 500;      // ms to admire the token before leaving
+const SHAKE_TIME = 1200;          // ms the chest shakes and glows before the token pops
+const REDIRECT_DELAY = 1000;      // ms to admire the token before leaving
 let clicks = 0;
 let finished = false;
 let bag = [];                     // items left to hand out before any repeat
@@ -172,17 +173,39 @@ function wiggleChest() {
     );
 }
 
+/**
+ * The big finish: the chest shakes and glows for a bit, then the token pops out.
+ */
+function shakeThenPopToken() {
+    chest.classList.add("charging");      // CSS handles the glow
+    chest.animate(
+        [
+            { transform: "translate(0, 0) rotate(0deg)" },
+            { transform: "translate(-5px, 0) rotate(-4deg)" },
+            { transform: "translate(0, 0) rotate(0deg)" },
+            { transform: "translate(5px, 0) rotate(4deg)" },
+            { transform: "translate(0, 0) rotate(0deg)" }
+        ],
+        { duration: 150, iterations: SHAKE_TIME / 150, easing: "linear" }
+    );
+
+    setTimeout(() => {
+        chest.classList.remove("charging");
+        popOut(TOKEN_PIC, TOKEN_SIZE);
+    }, SHAKE_TIME);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     chest.addEventListener("click", () => {
         if (finished) return;
 
         clicks++;
-        wiggleChest();
 
         if (clicks >= CLICKS_NEEDED) {
-            finished = true;
-            popOut(TOKEN_PIC, TOKEN_SIZE);
+            finished = true;                  // ignore any more clicks
+            shakeThenPopToken();
         } else {
+            wiggleChest();
             popOut(nextItem(), ITEM_SIZE);
         }
     });
