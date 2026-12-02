@@ -9,6 +9,16 @@
 
 /* ---- chest game (scripts/chest.js) ---- */
 
+/* chest sits centered at the bottom of the screen, above the loot */
+#chest-area {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  margin-bottom: -8px;              /* the picture has a little empty space at the bottom */
+  transform: translateX(-50%);
+  z-index: 1001;
+}
+
 #chest {
   display: block;
   padding: 0;
@@ -21,7 +31,7 @@
 
 #chest img {
   display: block;
-  width: 150px;
+  width: 90px;
   max-width: 100%;
   user-select: none;
   transition: filter 0.2s;
