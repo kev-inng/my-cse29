@@ -35,7 +35,7 @@
 
 /* the 5th click: glow builds up while the chest shakes (scripts/chest.js) */
 #chest.charging img {
-  animation: chest-glow 1.2s ease-in forwards;
+  animation: chest-glow 2s ease-in forwards;
 }
 
 @keyframes chest-glow {
