@@ -14,7 +14,7 @@ const TOKEN_SIZE = 100;           // px
 
 // ---- game logic states ----
 const CLICKS_NEEDED = 5;          
-const SHAKE_TIME = 4000; 
+const SHAKE_TIME = 3000; 
 const REDIRECT_DELAY = 2000; 
 let clicks = 0;
 let finished = false;           
