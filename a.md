@@ -2,4 +2,5 @@
 
 [home](https://kev-inng.github.io/my-cse29/) 
 
-not hello
+my beloved pirate shop token:
+![pirate shop token](./pictures/pirate_token.jpg)
