@@ -1,6 +1,4 @@
-# Other Page 1
+# [Home](https://kev-inng.github.io/my-cse29/) 
 
-[home](https://kev-inng.github.io/my-cse29/) 
-
-my beloved pirate shop token:
+My beloved pirate shop token (11/8/2026):
 ![pirate shop token](pictures/fortnite_token.jpg)
