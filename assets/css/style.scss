@@ -27,9 +27,20 @@
   transition: filter 0.2s;
 }
 
-#chest:hover img,
-#chest:focus-visible img {
-  filter: drop-shadow(0 0 1.5rem #ffcf21);
+/* keyboard users still get a visible focus ring */
+#chest:focus-visible {
+  outline: 2px solid #ffcf21;
+  outline-offset: 4px;
+}
+
+/* the 5th click: glow builds up while the chest shakes (scripts/chest.js) */
+#chest.charging img {
+  animation: chest-glow 1.2s ease-in forwards;
+}
+
+@keyframes chest-glow {
+  from { filter: drop-shadow(0 0 0 #ffcf21); }
+  to   { filter: drop-shadow(0 0 2.5rem #ffcf21); }
 }
 
 /* things that pop out of the chest */
