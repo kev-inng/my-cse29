@@ -17,10 +17,11 @@ const TOKEN_SIZE = 110;           // px
 
 // ---- game logic states ----
 const CLICKS_NEEDED = 5;          // the 5th click pops out the token
-const SHAKE_TIME = 5000;          // ms the chest shakes and glows before the token pops
-const REDIRECT_DELAY = 2000;      // ms to admire the token before leaving
+const SHAKE_TIME = 5000;          // ms the chest shakes and glows before the token pops (change this one number)
+const REDIRECT_DELAY = 1000;      // ms to admire the token before leaving
 let clicks = 0;
-let finished = false;
+let finished = false;             // 5th click happened, so ignore more clicks
+let tokenOut = false;             // the token has popped out, so we can leave once it lands
 let bag = [];                     // items left to hand out before any repeat
 
 // ---- physics states ----
@@ -148,7 +149,7 @@ function step(now) {
 
     if (allResting) {
         loopId = null;
-        if (finished) {
+        if (tokenOut) {
             setTimeout(() => {
                 window.location.href = NEXT_PAGE;
             }, REDIRECT_DELAY);
@@ -174,23 +175,30 @@ function wiggleChest() {
 }
 
 /**
- * The big finish: the chest shakes and glows for a bit, then the token pops out.
+ * The big finish: for SHAKE_TIME the chest shakes harder and glows brighter,
+ * then the token pops out.
  */
 function shakeThenPopToken() {
-    chest.classList.add("charging");      // CSS handles the glow
-    chest.animate(
-        [
-            { transform: "translate(0, 0) rotate(0deg)" },
-            { transform: "translate(-5px, 0) rotate(-4deg)" },
-            { transform: "translate(0, 0) rotate(0deg)" },
-            { transform: "translate(5px, 0) rotate(4deg)" },
-            { transform: "translate(0, 0) rotate(0deg)" }
-        ],
-        { duration: 150, iterations: SHAKE_TIME / 150, easing: "linear" }
-    );
+    // CSS handles the glow; hand it the same length as the shake
+    chest.style.setProperty("--charge-time", SHAKE_TIME + "ms");
+    chest.classList.add("charging");
+
+    // shake keyframes: swing left and right, getting bigger each time
+    const swings = Math.round(SHAKE_TIME / 60);
+    const frames = [];
+    for (let i = 0; i <= swings; i++) {
+        const power = i / swings;                 // 0 at the start, 1 at the end
+        const dir = i % 2 === 0 ? 1 : -1;
+        frames.push({
+            transform: `translate(${dir * (2 + 8 * power)}px, 0) rotate(${dir * (1 + 7 * power)}deg)`
+        });
+    }
+    frames.push({ transform: "translate(0, 0) rotate(0deg)" });
+    chest.animate(frames, { duration: SHAKE_TIME, easing: "linear" });
 
     setTimeout(() => {
         chest.classList.remove("charging");
+        tokenOut = true;
         popOut(TOKEN_PIC, TOKEN_SIZE);
     }, SHAKE_TIME);
 }
