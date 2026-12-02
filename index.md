@@ -1,7 +1,6 @@
-# Helloooo
+Helloooo
+<div id="chest-area"> <button id="chest" type="button" aria-label="Open the chest"> <img src="pictures/Chest_Fortnite.png" alt="" draggable="false"> </button> </div>
 
-<a href="https://kev-inng.github.io/my-cse29/a">
-  <img src="pictures/Chest_Fortnite.png" alt="click here" width="100">
-</a>
+dont click here
 
-[dont click here](https://kev-inng.github.io/my-cse29/b)
+<script src="scripts/chest.js"></script>
