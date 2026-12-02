@@ -43,7 +43,7 @@
 }
 
 #chest.charging img {
-  animation: chest-glow var(--charge-time, 4s) ease-in forwards;
+  animation: chest-glow var(--charge-time, 3s) ease-in forwards;
 }
 
 @keyframes chest-glow {
