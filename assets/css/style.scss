@@ -7,14 +7,14 @@
   display: none;
 }
 
-/* ---- chest game (scripts/chest.js) ---- */
+/* ---- chest (scripts/chest.js) ---- */
 
 /* chest sits centered at the bottom of the screen, above the loot */
 #chest-area {
   position: fixed;
   left: 50%;
   bottom: 0;
-  margin-bottom: -8px;              /* the picture has a little empty space at the bottom */
+  margin-bottom: -8px; 
   transform: translateX(-50%);
   z-index: 1001;
 }
@@ -25,7 +25,7 @@
   border: 0;
   background: none;
   cursor: pointer;
-  transform-origin: 50% 100%;       /* squash from the bottom */
+  transform-origin: 50% 100%; 
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -37,14 +37,11 @@
   transition: filter 0.2s;
 }
 
-/* keyboard users still get a visible focus ring */
 #chest:focus-visible {
   outline: 2px solid #ffcf21;
   outline-offset: 4px;
 }
 
-/* the 5th click: glow builds up while the chest shakes.
-   Its length is set by SHAKE_TIME in scripts/chest.js. */
 #chest.charging img {
   animation: chest-glow var(--charge-time, 4s) ease-in forwards;
 }
@@ -54,13 +51,12 @@
   to   { filter: drop-shadow(0 0 2.5rem #ffcf21); }
 }
 
-/* things that pop out of the chest */
 .loot {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 1000;
-  pointer-events: none;             /* never block clicks on the chest */
+  pointer-events: none; 
   user-select: none;
   will-change: transform;
 }
