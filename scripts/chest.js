@@ -17,7 +17,7 @@ const TOKEN_SIZE = 90;           // px
 
 // ---- game logic states ----
 const CLICKS_NEEDED = 5;          // the 5th click pops out the token
-const REDIRECT_DELAY = 1000;      // ms to admire the token before leaving
+const REDIRECT_DELAY = 500;      // ms to admire the token before leaving
 let clicks = 0;
 let finished = false;
 let bag = [];                     // items left to hand out before any repeat
