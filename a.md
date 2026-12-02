@@ -3,4 +3,4 @@
 [home](https://kev-inng.github.io/my-cse29/) 
 
 my beloved pirate shop token:
-![pirate shop token](./pictures/pirate_token.jpg)
+![pirate shop token](pictures/fortnite_token.jpg)
