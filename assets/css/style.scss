@@ -43,9 +43,10 @@
   outline-offset: 4px;
 }
 
-/* the 5th click: glow builds up while the chest shakes (scripts/chest.js) */
+/* the 5th click: glow builds up while the chest shakes.
+   Its length is set by SHAKE_TIME in scripts/chest.js. */
 #chest.charging img {
-  animation: chest-glow 5s ease-in forwards;
+  animation: chest-glow var(--charge-time, 5s) ease-in forwards;
 }
 
 @keyframes chest-glow {
